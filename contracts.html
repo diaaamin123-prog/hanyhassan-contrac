@@ -23,12 +23,13 @@ small.l{display:block;color:var(--mu);margin:8px 0 3px;font-size:13px}.row{displ
   .sheet .bd{flex:1;padding:3mm 14mm 0;font-size:11.5pt;line-height:1.6;overflow:hidden}
   .sheet p{margin:0 0 1mm;text-align:justify}  .sheet h3{text-align:center;margin:1.6mm 0 .5mm;font-size:12pt}  .sheet h3 span{border-bottom:1.4px solid #101312}
   .sheet .pt{display:flex;justify-content:space-between}  .sheet .sg{display:flex;justify-content:space-between;margin-top:5mm;font-weight:700;padding:0 6mm}
-  .sheet .ct{padding:2mm 12mm;font-size:9.5pt;color:#333;text-align:center;line-height:1.5}
-  .sheet .cf{padding:2.4mm 12mm;font-size:9pt;color:#555;border-top:.8mm solid var(--r);box-shadow:0 -1.2mm 0 var(--g)}
+  .sheet .ct{font-size:9.5pt;color:#333;text-align:center;line-height:1.5;padding:0 0 1mm}
+  .sheet .cf{padding:2.4mm 12mm;border-top:.8mm solid var(--r);box-shadow:0 -1.2mm 0 var(--g);text-align:center}.sheet .pb{font-size:9pt;color:#555}
+input[readonly]{background:#eceeed;color:var(--mu)}
 @media print{@page{size:A4;margin:0}body{background:#fff}#lock,.top,#frm,#adm,#pr,.toast{display:none!important}.wrap{padding:0!important;max-width:none!important;margin:0!important}#pvbox{margin:0!important;overflow:visible!important;height:auto!important;width:auto!important}#pgs{transform:none!important}.sheet{border:0!important;margin:0!important;break-after:page;page-break-after:always}.sheet:last-child{break-after:auto;page-break-after:auto}}
 </style></head><body>
 <div id="lock"><h1>عقد صيانة مصعد</h1><small>اكتب كود الدخول الخاص بك</small><input id="lc" type="password" dir="ltr" style="max-width:280px;text-align:center"><button id="ll" style="width:100%;max-width:280px">دخول</button><button class="g" id="la" style="width:100%;max-width:280px">دخول الأدمن</button></div>
-<div class="wrap"><div class="top"><b id="who">عقد صيانة مصعد</b><button class="g" id="lo">خروج</button></div>
+<div class="wrap"><div class="top"><b id="who">عقد صيانة مصعد</b><button class="g" id="ad">🔒 أدمن</button><button class="g" id="lo">خروج</button></div>
 <div id="adm" class="bx hid"><h2>لوحة الأدمن</h2>
 <h2 style="margin-top:6px">بيانات الشركة</h2><small class="l">اسم الشركة (عربي)</small><input id="cn"><small class="l">الاسم بالإنجليزي</small><input id="ce" dir="ltr"><small class="l">العناوين</small><textarea id="ca"></textarea><small class="l">أرقام التليفونات</small><input id="cp" dir="ltr"><small class="l">رقم إبلاغ الأعطال</small><input id="ch" dir="ltr">
 <h2 style="margin-top:12px">حجم الخط</h2><div class="row"><button class="o" id="fm1">A-</button><button class="o" id="fp1">A+</button><button class="o" id="fau">تلقائي</button></div><small class="l" id="fsl"></small>
@@ -41,7 +42,7 @@ small.l{display:block;color:var(--mu);margin:8px 0 3px;font-size:13px}.row{displ
 <div class="row"><div><small class="l">عدد المصاعد</small><input id="fc" inputmode="numeric"></div><div><small class="l">المبلغ الشهري (جنيه)</small><input id="fm" inputmode="numeric"></div></div>
 <div class="tot" id="tt"></div>
 <div class="row"><div><small class="l">تاريخ العقد</small><input id="fd" type="date"></div><div><small class="l">بداية سريان العقد</small><input id="fs" type="date"></div></div>
-<small class="l">رقم العقد</small><input id="fno" inputmode="numeric"></div>
+<small class="l">رقم العقد (تلقائي)</small><input id="fno" inputmode="numeric"></div>
 <div id="pvwrap"><div id="pvbox"><div id="pgs"></div></div></div>
 <button id="pr" style="margin:12px 0 30px;font-size:17px">حفظ PDF / طباعة</button></div><div class="toast" id="toast"></div>
 <script>
@@ -52,10 +53,11 @@ const sha=async s=>{try{const d=await crypto.subtle.digest('SHA-256',new TextEnc
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),toast=m=>{const t=$('toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2200)};
 let R=L('estremote'),CU='',ADM=false;try{ADM=sessionStorage.getItem('adm')==='1'}catch(e){}
 function gate(){const us=(R&&R.users)||[];let need=us.length>0&&!ADM;CU=ADM?'الأدمن':'';if(need){const c=L('estuser'),u=c&&us.find(x=>x.h===c.h);if(u){CU=u.n;need=false}}
- $('lock').style.display=need?'flex':'none';$('lo').style.display=(CU&&!ADM)||ADM?'':'none';$('who').textContent=CU?'عقد صيانة مصعد - '+CU:'عقد صيانة مصعد';$('adm').classList.toggle('hid',!ADM);if(!need){nextFill();edR();render()}}
+ $('lock').style.display=need?'flex':'none';$('lo').style.display=(CU&&!ADM)||ADM?'':'none';$('who').textContent=CU?'عقد صيانة مصعد - '+CU:'عقد صيانة مصعد';$('adm').classList.toggle('hid',!ADM);$('ad').style.display=ADM?'none':'';$('fno').readOnly=!ADM;if(!need){nextFill();edR();render()}}
 $('ll').onclick=async()=>{const h=await sha($('lc').value.trim()),u=((R&&R.users)||[]).find(x=>x.h===h);if(!u)return toast('الكود غير صحيح');L('estuser',{h});$('lc').value='';gate()};$('lc').onkeydown=e=>{if(e.key==='Enter')$('ll').click()};
 $('la').onclick=()=>{const p=prompt('اكتب الرقم السري للأدمن');if(p===null)return;if(h53(p.trim())===PIN_H){ADM=true;try{sessionStorage.setItem('adm','1')}catch(e){}gate()}else toast('الرقم غير صحيح')};
 $('lo').onclick=()=>{ADM=false;try{sessionStorage.removeItem('adm')}catch(e){}L('estuser',null);gate()};
+$('ad').onclick=()=>$('la').onclick();
 const O=['','واحد','اثنان','ثلاثة','أربعة','خمسة','ستة','سبعة','ثمانية','تسعة','عشرة','أحد عشر','اثنا عشر','ثلاثة عشر','أربعة عشر','خمسة عشر','ستة عشر','سبعة عشر','ثمانية عشر','تسعة عشر'],T10=['','','عشرون','ثلاثون','أربعون','خمسون','ستون','سبعون','ثمانون','تسعون'],H=['','مائة','مائتان','ثلاثمائة','أربعمائة','خمسمائة','ستمائة','سبعمائة','ثمانمائة','تسعمائة'];
 const b3=n=>{const h=Math.floor(n/100),r=n%100,p=[];if(h)p.push(H[h]);if(r){if(r<20)p.push(O[r]);else{const u=r%10;p.push((u?O[u]+' و':'')+T10[Math.floor(r/10)])}}return p.join(' و')};
 function words(n){if(!n)return 'صفر';const th=Math.floor(n/1000),r=n%1000,p=[];if(th){if(th===1)p.push('ألف');else if(th===2)p.push('ألفان');else if(th<=10)p.push(O[th]+' آلاف');else p.push(b3(th)+(th%100===0?' ألف':' ألفا'))}if(r)p.push(b3(r));return p.join(' و')}
@@ -76,21 +78,21 @@ const clone=o=>JSON.parse(JSON.stringify(o));
 let TP=L('cttpl')||clone(DEF),lastF=11.5;
 const F=Object.assign({ty:'m',n:'',a:'',c:'',m:'',d:today(),s:'',no:''},L('ctdraft')||{});
 const dirty=()=>{L('cttpl',TP);L('ctdirty',1)};
-function nextFill(){if(!F.no||+F.no<nextNo())F.no=String(nextNo());$('fno').value=F.no}
+function nextFill(){if(!ADM||!F.no||+F.no<nextNo())F.no=String(nextNo());$('fno').value=F.no}
 function rd(){F.ty=document.querySelector('input[name=ty]:checked').value;F.n=$('fn').value;F.a=$('fa').value;F.c=$('fc').value;F.m=$('fm').value;F.d=$('fd').value;F.s=$('fs').value;F.no=$('fno').value}
 function wr(){document.querySelector('input[name=ty][value='+F.ty+']').checked=true;$('fn').value=F.n;$('fa').value=F.a;$('fc').value=F.c;$('fm').value=F.m;$('fd').value=F.d;$('fs').value=F.s;$('fno').value=F.no}
 const val=()=>{const mo=Math.round(+F.m)||0;return{mo,tot:F.ty==='y'?mo*12:mo}};
 let V={};
 function fillT(x){let h=esc(x).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');for(const k in V)h=h.split(k).join('<b>'+esc(V[k])+'</b>');return h.replace(/\n/g,'<br>')}
 function build(f){const pg=$('pgs'),co=TP.co;pg.innerHTML='';let bd,n=0;
- const head='<div class="ch"><div class="cn"><b>'+esc(co.n)+'</b><span>'+esc(co.e)+'</span></div><img alt="" src="'+LOGO+'"></div><div class="cb"><span>عقد صيانة مصعد</span><span class="no"></span></div>',foot='<div class="ct">'+esc(co.a)+'<br>ت: '+esc(co.p)+'</div><div class="cf"></div>';
+ const head='<div class="ch"><div class="cn"><b>'+esc(co.n)+'</b><span>'+esc(co.e)+'</span></div><img alt="" src="'+LOGO+'"></div><div class="cb"><span>عقد صيانة مصعد</span><span class="no"></span></div>',foot='<div class="cf"><div class="ct">'+esc(co.a)+'<br>ت: '+esc(co.p)+'</div><div class="pb"></div></div>';
  const np=()=>{const d=document.createElement('div');d.className='sheet';d.innerHTML=head+'<div class="bd"></div>'+foot;pg.appendChild(d);bd=d.querySelector('.bd');bd.style.fontSize=f+'pt';n++};
  const add=(h,force)=>{if(force&&bd.children.length)np();const e=document.createElement('div');e.innerHTML=h;bd.appendChild(e);if(bd.scrollHeight>bd.clientHeight+1&&bd.children.length>1){bd.removeChild(e);np();bd.appendChild(e)}};
  np();const dd=pd(F.d),dn=dd?new Date(dd.y,dd.m-1,dd.d).toLocaleDateString('ar-EG',{weekday:'long'}):'.........',v=x=>'<b>'+esc(x)+'</b>';
  add('<div class="pt"><span><b>انه فى يوم :</b> '+v(dn)+'</span><span><b>الموافق :</b> '+v(fd(dd))+'</span></div><p><b>عنوان العقار :</b> '+(F.a?esc(F.a):'..................')+'</p><p>تم الاتفاق بين كلا من :</p><div class="pt"><span>1- <b>السيد/ '+esc(co.n)+' .</b></span><b>طرف أول</b></div><div class="pt"><span>2- <b>السيد/</b> '+(F.n?esc(F.n):'..................')+'</span><b>طرف ثاني</b></div>');
  TP.b.forEach(b=>add((b.t?'<h3><span>'+esc(b.t)+'</span></h3>':'')+'<p>'+fillT(b.x||'')+'</p>',b.pb));
  add('<p style="margin-top:2mm"><b>رقم إبلاغ الاعطال :</b> '+v(co.h)+'</p><div class="sg"><span>( الطرف الأول )<br>'+esc(co.n)+'</span><span>( الطرف الثاني )</span></div>');
- pg.querySelectorAll('.sheet').forEach((s,i)=>{s.querySelector('.no').textContent='رقم '+(F.no||'..');s.querySelector('.cf').textContent='أُعدّ بواسطة: '+(CU||'—')+' | '+stamp()+' | عقد رقم '+(F.no||'..')+(n>1?' | صفحة '+(i+1)+' من '+n:'')});
+ pg.querySelectorAll('.sheet').forEach((s,i)=>{s.querySelector('.no').textContent='رقم '+(F.no||'..');s.querySelector('.pb').textContent='أُعدّ بواسطة: '+(CU||'—')+' | '+stamp()+' | عقد رقم '+(F.no||'..')+(n>1?' | صفحة '+(i+1)+' من '+n:'')});
  return n}
 function render(){rd();L('ctdraft',F);const {mo,tot}=val(),dd=pd(F.d),st=pd(F.s)||dd,en=st?{y:st.y+1,m:st.m,d:st.d}:null;
  $('tt').textContent=mo?(F.ty==='y'?'الإجمالي للسنة: '+num(tot)+' جنيه ('+words(tot)+')':'المبلغ: '+words(tot)+' جنيهًا'):'';
@@ -116,6 +118,7 @@ $('pub').onclick=async()=>{const repo=$('gh').value.trim(),tok=$('tk').value.tri
   const r=await fetch(u,{method:'PUT',headers:Object.assign({'Content-Type':'application/json'},hd),body:JSON.stringify({message:'update contract',content:b64(JSON.stringify(TP)),sha:sh})});if(!r.ok)throw new Error('write '+r.status);
   localStorage.removeItem('ctdirty');L('cttpl',TP);toast('تم النشر، يظهر للكل خلال دقيقة أو اتنين')}catch(e){alert('فشل النشر: '+e.message+'\nتأكد من اسم المشروع والـ token وصلاحيته Contents: Read and write')}};
 $('pr').onclick=()=>{rd();const {mo}=val();if(!F.n.trim()||!F.a.trim()||!mo)return toast('اكتب الاسم والعنوان والمبلغ');
+ if(!ADM){F.no=String(nextNo());$('fno').value=F.no}
  const c=cnt(),k=CU||'—',n=+F.no||0;if(n>(c[k]||0)){c[k]=n;L('ctcnt',c)}
  const old=document.title;document.title='عقد صيانة '+F.no+' - '+F.n.trim();render();setTimeout(()=>{window.print();document.title=old;F.no=String(nextNo());$('fno').value=F.no;render()},150)};
 wr();gate();
