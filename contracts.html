@@ -91,7 +91,7 @@ const val=()=>{const mo=Math.round(+F.m)||0;return{mo,tot:F.ty==='y'?mo*12:mo}};
 let V={};
 function fillT(x){let h=esc(x).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');for(const k in V)h=h.split(k).join('<b>'+esc(V[k])+'</b>');return h.replace(/\n/g,'<br>')}
 function build(f){const pg=$('pgs'),co=TP.co,isO=F.doc==='o',ttl=isO?'عرض صيانة مصعد':'عقد صيانة مصعد',cop='شركة '+String(co.n).replace(/^شركة\s*/,'').replace(/^م\.\s*/,'مهندس ');pg.innerHTML='';let bd,n=0;
- const head='<div class="ch"><div class="cn"><b>'+esc(co.n)+'</b><span>'+esc(co.e)+'</span></div><img alt="" src="'+LOGO+'"></div><div class="cb"><span>'+ttl+'</span><span class="no"></span></div>',foot='<div class="cf"><div class="ct">'+esc(co.a)+'<br>ت: '+esc(co.p)+'</div><div class="pb"></div></div>';
+ const head='<div class="ch"><div class="cn"><b>'+esc(co.n)+'</b><span>'+esc(co.e)+'</span></div><img alt="" src="'+LOGO+'"></div><div class="cb"><span>'+ttl+'</span><span class="no"></span></div>',foot='<div class="cf"><div class="ct">'+esc(co.a)+'<br>ت: '+esc(co.p)+'</div><div class="pb">&nbsp;</div></div>';
  const np=()=>{const d=document.createElement('div');d.className='sheet';d.innerHTML=head+'<div class="bd"></div>'+foot;pg.appendChild(d);bd=d.querySelector('.bd');bd.style.fontSize=f+'pt';n++};
  const add=(h,force)=>{if(force&&bd.children.length)np();const e=document.createElement('div');e.innerHTML=h;bd.appendChild(e);if(bd.scrollHeight>bd.clientHeight+1&&bd.children.length>1){bd.removeChild(e);np();bd.appendChild(e)}};
  np();const dd=pd(F.d),dn=dd?new Date(dd.y,dd.m-1,dd.d).toLocaleDateString('ar-EG',{weekday:'long'}):'.........',v=x=>'<b>'+esc(x)+'</b>';
@@ -104,7 +104,7 @@ function labels(){const o=F.doc==='o';$('lf').textContent=o?'بيانات الع
 function render(){rd();L('ctdraft',F);labels();const {mo,tot}=val(),dd=pd(F.d),st=pd(F.s)||dd,en=st?{y:st.y+1,m:st.m,d:st.d}:null;
  $('tt').textContent=mo?(F.ty==='y'?'الإجمالي للسنة: '+num(tot)+' جنيه ('+words(tot)+')':'المبلغ: '+words(tot)+' جنيهًا'):'';
  V={'{المبلغ}':tot?num(tot):'.....','{بالحروف}':tot?words(tot):'..........','{شهريا}':F.ty==='y'?'سنويا':'شهريا','{البداية}':fd(st),'{النهاية}':fd(en),'{عدد}':F.c||'...','{العميل}':F.n||'..','{العنوان}':F.a||'..'};
- let f=+TP.fs||0;if(f){lastF=f;build(f)}else{let ok=false;for(f=F.doc==='o'?13.5:11.5;f>=9;f-=.25){if(build(f)===1&&![...document.querySelectorAll('.bd')].some(x=>x.scrollHeight>x.clientHeight+1)){ok=true;break}}if(!ok)f=11,build(f);lastF=f}
+ let f=+TP.fs||0;if(f){lastF=f;build(f)}else{let ok=false;for(f=F.doc==='o'?13.5:11.5;f>=9;f-=.25){if(build(f)===1&&![...document.querySelectorAll('.bd')].some(x=>x.scrollHeight>x.clientHeight+3)){ok=true;break}}if(!ok)f=11,build(f);lastF=f}
  $('fsl').textContent='الحجم الحالي: '+(+TP.fs?TP.fs+' نقطة':'تلقائي ('+lastF+')');scale()}
 function scale(){const w=document.querySelector('.wrap').clientWidth-2,k=Math.min(1,w/793.7),n=$('pgs').children.length;$('pgs').style.transform='scale('+k+')';$('pvbox').style.height=(n*(1077.1+12)*k)+'px';$('pvbox').style.width=(793.7*k)+'px'}
 addEventListener('resize',scale);['fn','fa','fc','fm','fd','fs','fno'].forEach(i=>$(i).oninput=render);document.querySelectorAll('input[name=ty]').forEach(r=>r.onchange=render);document.querySelectorAll('input[name=dc]').forEach(r=>r.onchange=()=>{rd();F.no='';nextFill();render()});document.querySelectorAll('input[name=et]').forEach(r=>r.onchange=()=>{ED=r.value;edR()});
@@ -127,7 +127,7 @@ $('pub').onclick=async()=>{const repo=$('gh').value.trim(),tok=$('tk').value.tri
 $('pr').onclick=()=>{rd();const {mo}=val();if(!F.n.trim()||!F.a.trim()||!mo)return toast('اكتب الاسم والعنوان والمبلغ');
  if(!ADM){F.no=String(nextNo());$('fno').value=F.no}
  const c=cnt(),k=ck(),n=+F.no||0;if(n>(c[k]||0)){c[k]=n;L('ctcnt',c)}
- const old=document.title;document.title=(F.doc==='o'?'عرض صيانة ':'عقد صيانة ')+F.no+' - '+F.n.trim();render();setTimeout(()=>{window.print();document.title=old;F.no=String(nextNo());$('fno').value=F.no;render()},150)};
+ const old=document.title;document.title=(F.doc==='o'?'عرض صيانة ':'عقد صيانة ')+F.no+' - '+F.n.trim();render();setTimeout(async()=>{try{await document.fonts.ready}catch(e){}render();window.print();document.title=old;F.no=String(nextNo());$('fno').value=F.no;render()},150)};
 wr();gate();
 fetch(location.origin+location.pathname.replace(/[^/]*$/,'')+'contract.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(d&&d.b&&!(ADM&&L('ctdirty'))){TP=d;if(!TP.o)TP.o=clone(DEF.o);L('cttpl',d);edR();render()}}).catch(()=>{});
 fetch(location.origin+'/hanyhassan/prices.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(d&&d.items){R=d;L('estremote',d);gate()}}).catch(()=>{});
