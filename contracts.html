@@ -14,7 +14,7 @@ small.l{display:block;color:var(--mu);margin:8px 0 3px;font-size:13px}.row{displ
 .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#000c;color:#fff;padding:9px 16px;border-radius:20px;display:none;z-index:99}
 #pvbox{margin-top:10px;overflow:hidden;border-radius:6px}
 #pgs{width:210mm;transform-origin:top right}
-.sheet{width:210mm;height:297mm;background:#fff;color:var(--k);direction:rtl;display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--bd);margin-bottom:12px}
+.sheet{width:210mm;height:285mm;background:#fff;color:var(--k);direction:rtl;display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--bd);margin-bottom:12px}
 .sheet,.sheet *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .ec{border:1px solid var(--bd);border-radius:10px;padding:8px;margin-top:8px;background:#fafafa}.ec textarea,#adm textarea{width:100%;min-height:80px;font:inherit;padding:8px;border:1px solid var(--bd);border-radius:8px;margin-top:6px}.ec .mb{display:flex;gap:6px;margin-top:6px}.ec .mb button{width:auto;padding:5px 12px;font-size:13px}button.r{background:var(--r)}button.o{background:#2a2f2d}.hid{display:none!important}label.ck{display:flex;gap:8px;align-items:center;margin-top:6px;font-size:14px}label.ck input{width:auto}
   .sheet .ch{display:flex;justify-content:space-between;align-items:center;padding:7mm 12mm 3mm}  .sheet .ch img{height:21mm}
@@ -26,7 +26,7 @@ small.l{display:block;color:var(--mu);margin:8px 0 3px;font-size:13px}.row{displ
   .sheet .ct{font-size:9.5pt;color:#333;text-align:center;line-height:1.5;padding:0 0 1mm}
   .sheet .cf{padding:2.4mm 12mm;border-top:.8mm solid var(--r);box-shadow:0 -1.2mm 0 var(--g);text-align:center}.sheet .pb{font-size:9pt;color:#555}
 input[readonly]{background:#eceeed;color:var(--mu)}
-@media print{@page{size:A4;margin:0}body{background:#fff}#lock,.top,#frm,#adm,#pr,.toast{display:none!important}.wrap{padding:0!important;max-width:none!important;margin:0!important}#pvbox{margin:0!important;overflow:visible!important;height:auto!important;width:auto!important}#pgs{transform:none!important}.sheet{border:0!important;margin:0!important;break-after:page;page-break-after:always}.sheet:last-child{break-after:auto;page-break-after:auto}}
+@media print{@page{size:A4;margin:0}body{background:#fff}#lock,.top,#frm,#adm,#pr,.toast{display:none!important}.wrap{padding:0!important;max-width:none!important;margin:0!important}#pvbox{margin:0!important;overflow:visible!important;height:auto!important;width:auto!important}#pgs{transform:none!important}.sheet{border:0!important;margin:0!important;break-after:page;page-break-after:always}.sheet:last-child{break-after:auto;page-break-after:auto}.sheet{break-inside:avoid;page-break-inside:avoid}html,body{height:auto!important;overflow:visible!important}}
 </style></head><body>
 <div id="lock"><h1>عقد صيانة مصعد</h1><small>اكتب كود الدخول الخاص بك</small><input id="lc" type="password" dir="ltr" style="max-width:280px;text-align:center"><button id="ll" style="width:100%;max-width:280px">دخول</button><button class="g" id="la" style="width:100%;max-width:280px">دخول الأدمن</button></div>
 <div class="wrap"><div class="top"><b id="who">عقد صيانة مصعد</b><button class="g" id="ad">🔒 أدمن</button><button class="g" id="lo">خروج</button></div>
@@ -104,9 +104,9 @@ function labels(){const o=F.doc==='o';$('lf').textContent=o?'بيانات الع
 function render(){rd();L('ctdraft',F);labels();const {mo,tot}=val(),dd=pd(F.d),st=pd(F.s)||dd,en=st?{y:st.y+1,m:st.m,d:st.d}:null;
  $('tt').textContent=mo?(F.ty==='y'?'الإجمالي للسنة: '+num(tot)+' جنيه ('+words(tot)+')':'المبلغ: '+words(tot)+' جنيهًا'):'';
  V={'{المبلغ}':tot?num(tot):'.....','{بالحروف}':tot?words(tot):'..........','{شهريا}':F.ty==='y'?'سنويا':'شهريا','{البداية}':fd(st),'{النهاية}':fd(en),'{عدد}':F.c||'...','{العميل}':F.n||'..','{العنوان}':F.a||'..'};
- let f=+TP.fs||0;if(f){lastF=f;build(f)}else{let ok=false;for(f=11.5;f>=9;f-=.25){if(build(f)===1){ok=true;break}}if(!ok)f=11,build(f);lastF=f}
+ let f=+TP.fs||0;if(f){lastF=f;build(f)}else{let ok=false;for(f=F.doc==='o'?13.5:11.5;f>=9;f-=.25){if(build(f)===1&&![...document.querySelectorAll('.bd')].some(x=>x.scrollHeight>x.clientHeight+1)){ok=true;break}}if(!ok)f=11,build(f);lastF=f}
  $('fsl').textContent='الحجم الحالي: '+(+TP.fs?TP.fs+' نقطة':'تلقائي ('+lastF+')');scale()}
-function scale(){const w=document.querySelector('.wrap').clientWidth-2,k=Math.min(1,w/793.7),n=$('pgs').children.length;$('pgs').style.transform='scale('+k+')';$('pvbox').style.height=(n*(1122.5+12)*k)+'px';$('pvbox').style.width=(793.7*k)+'px'}
+function scale(){const w=document.querySelector('.wrap').clientWidth-2,k=Math.min(1,w/793.7),n=$('pgs').children.length;$('pgs').style.transform='scale('+k+')';$('pvbox').style.height=(n*(1077.1+12)*k)+'px';$('pvbox').style.width=(793.7*k)+'px'}
 addEventListener('resize',scale);['fn','fa','fc','fm','fd','fs','fno'].forEach(i=>$(i).oninput=render);document.querySelectorAll('input[name=ty]').forEach(r=>r.onchange=render);document.querySelectorAll('input[name=dc]').forEach(r=>r.onchange=()=>{rd();F.no='';nextFill();render()});document.querySelectorAll('input[name=et]').forEach(r=>r.onchange=()=>{ED=r.value;edR()});
 function edR(){$('ed').innerHTML=TP[ED].map((b,i)=>'<div class="ec"><input data-i="'+i+'" data-k="t" value="'+esc(b.t)+'" placeholder="عنوان البند"><textarea data-i="'+i+'" data-k="x">'+esc(b.x)+'</textarea><label class="ck"><input type="checkbox" data-i="'+i+'" data-k="pb"'+(b.pb?' checked':'')+'> ابدأ من صفحة جديدة</label><div class="mb"><button class="o" data-m="up" data-i="'+i+'">↑</button><button class="o" data-m="dn" data-i="'+i+'">↓</button><button class="r" data-m="del" data-i="'+i+'">🗑 حذف</button></div></div>').join('');
  $('cn').value=TP.co.n;$('ce').value=TP.co.e;$('ca').value=TP.co.a;$('cp').value=TP.co.p;$('ch').value=TP.co.h}
