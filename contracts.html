@@ -1,4 +1,5 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>عقد صيانة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--k:#101312;--g:#0a8a2a;--r:#d61f1f;--bg:#eceeed;--bd:#d3d8d5;--mu:#5d6662;color-scheme:light}
 *{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--k);font-family:"Segoe UI",Tahoma,system-ui,sans-serif;font-size:16px}
@@ -14,25 +15,24 @@ small.l{display:block;color:var(--mu);margin:8px 0 3px;font-size:13px}.row{displ
 .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#000c;color:#fff;padding:9px 16px;border-radius:20px;display:none;z-index:99}
 #pvbox{margin-top:10px;overflow:hidden;border-radius:6px}
 #pgs{width:210mm;transform-origin:top right}
-.sheet{width:210mm;height:285mm;background:#fff;color:var(--k);direction:rtl;display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--bd);margin-bottom:12px}
+.sheet{width:210mm;background:#fff;color:var(--k);direction:rtl;display:block;font-family:'Tajawal','Segoe UI',Tahoma,sans-serif;border:1px solid var(--bd);margin-bottom:12px}
 .sheet,.sheet *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .ec{border:1px solid var(--bd);border-radius:10px;padding:8px;margin-top:8px;background:#fafafa}.ec textarea,#adm textarea{width:100%;min-height:80px;font:inherit;padding:8px;border:1px solid var(--bd);border-radius:8px;margin-top:6px}.ec .mb{display:flex;gap:6px;margin-top:6px}.ec .mb button{width:auto;padding:5px 12px;font-size:13px}button.r{background:var(--r)}button.o{background:#2a2f2d}.hid{display:none!important}label.ck{display:flex;gap:8px;align-items:center;margin-top:6px;font-size:14px}label.ck input{width:auto}
-  .sheet .ch{display:flex;justify-content:space-between;align-items:center;padding:7mm 12mm 3mm}  .sheet .ch img{height:21mm}
+  .sheet .ch{display:flex;justify-content:space-between;align-items:center;padding:4mm 12mm 3mm}  .sheet .ch img{height:21mm}
   .sheet .cn b{display:block;font-size:18pt}  .sheet .cn span{color:var(--g);font-weight:700;font-size:12pt}
   .sheet .cb{display:flex;justify-content:space-between;background:#101312;color:#fff;font-weight:800;font-size:13pt;padding:2.4mm 12mm;border-bottom:1.3mm solid var(--g)}
-  .sheet .bd{flex:1;padding:3mm 14mm 0;font-size:11.5pt;line-height:1.6;overflow:hidden}
+  .sheet .bd{padding:3mm 14mm 4mm;font-size:11.5pt;line-height:1.6}
   .sheet p{margin:0 0 1mm;text-align:justify}  .sheet h3{text-align:center;margin:1.6mm 0 .5mm;font-size:12pt}  .sheet h3 span{border-bottom:1.4px solid #101312}
   .sheet .pt{display:flex;justify-content:space-between}  .sheet .sg{display:flex;justify-content:space-between;margin-top:5mm;font-weight:700;padding:0 6mm}
   .sheet .ct{font-size:9.5pt;color:#333;text-align:center;line-height:1.5;padding:0 0 1mm}
   .sheet .cf{padding:2.4mm 12mm;border-top:.8mm solid var(--r);box-shadow:0 -1.2mm 0 var(--g);text-align:center}.sheet .pb{font-size:9pt;color:#555}
 input[readonly]{background:#eceeed;color:var(--mu)}
-@media print{@page{size:A4;margin:0}body{background:#fff}#lock,.top,#frm,#adm,#pr,.toast{display:none!important}.wrap{padding:0!important;max-width:none!important;margin:0!important}#pvbox{margin:0!important;overflow:visible!important;height:auto!important;width:auto!important}#pgs{transform:none!important}.sheet{border:0!important;margin:0!important;break-after:page;page-break-after:always}.sheet:last-child{break-after:auto;page-break-after:auto}.sheet{break-inside:avoid;page-break-inside:avoid}html,body{height:auto!important;overflow:visible!important}}
+@media print{@page{size:A4;margin:8mm 0}body{background:#fff}#lock,.top,#frm,#adm,#pr,.toast{display:none!important}.wrap{padding:0!important;max-width:none!important;margin:0!important}#pvbox{margin:0!important;overflow:visible!important;height:auto!important;width:auto!important}#pgs{transform:none!important}.sheet{border:0!important;margin:0!important}.sheet p,.sheet .pt,.sheet .sg,.sheet .cf{break-inside:avoid;page-break-inside:avoid}.sheet h3{break-after:avoid;page-break-after:avoid}html,body{height:auto!important;overflow:visible!important}}
 </style></head><body>
 <div id="lock"><h1>عقد صيانة مصعد</h1><small>اكتب كود الدخول الخاص بك</small><input id="lc" type="password" dir="ltr" style="max-width:280px;text-align:center"><button id="ll" style="width:100%;max-width:280px">دخول</button><button class="g" id="la" style="width:100%;max-width:280px">دخول الأدمن</button></div>
 <div class="wrap"><div class="top"><b id="who">عقد صيانة مصعد</b><button class="g" id="ad">🔒 أدمن</button><button class="g" id="lo">خروج</button></div>
 <div id="adm" class="bx hid"><h2>لوحة الأدمن</h2>
 <h2 style="margin-top:6px">بيانات الشركة</h2><small class="l">اسم الشركة (عربي)</small><input id="cn"><small class="l">الاسم بالإنجليزي</small><input id="ce" dir="ltr"><small class="l">العناوين</small><textarea id="ca"></textarea><small class="l">أرقام التليفونات</small><input id="cp" dir="ltr"><small class="l">رقم إبلاغ الأعطال</small><input id="ch" dir="ltr">
-<h2 style="margin-top:12px">حجم الخط</h2><div class="row"><button class="o" id="fm1">A-</button><button class="o" id="fp1">A+</button><button class="o" id="fau">تلقائي</button></div><small class="l" id="fsl"></small>
 <h2 style="margin-top:12px">صيغة العقد / العرض</h2><div class="chips"><label><input type="radio" name="et" value="b" checked>تعديل صيغة العقد</label><label><input type="radio" name="et" value="o">تعديل صيغة العرض</label></div><small class="l">علامات تتبدّل تلقائيًا: {المبلغ} {بالحروف} {شهريا} {البداية} {النهاية} {عدد} {العميل} {العنوان} — والنص بين ** ** يطلع عريض</small><div id="ed"></div>
 <div class="row" style="margin-top:8px"><button id="addb">➕ بند جديد</button><button class="o" id="ren">ترقيم البنود</button></div>
 <h2 style="margin-top:12px">النشر</h2><small class="l">المشروع (اسم المستخدم/المستودع)</small><input id="gh" dir="ltr"><small class="l">الـ token</small><input id="tk" type="password" dir="ltr"><button id="pub" style="margin-top:8px">نشر للجميع</button><button class="r" id="rst" style="margin-top:8px">استرجاع الصيغة الأصلية</button></div>
@@ -93,7 +93,7 @@ function fillT(x){let h=esc(x).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');for(const k
 function build(f){const pg=$('pgs'),co=TP.co,isO=F.doc==='o',ttl=isO?'عرض صيانة مصعد':'عقد صيانة مصعد',cop='شركة '+String(co.n).replace(/^شركة\s*/,'').replace(/^م\.\s*/,'مهندس ');pg.innerHTML='';let bd,n=0;
  const head='<div class="ch"><div class="cn"><b>'+esc(co.n)+'</b><span>'+esc(co.e)+'</span></div><img alt="" src="'+LOGO+'"></div><div class="cb"><span>'+ttl+'</span><span class="no"></span></div>',foot='<div class="cf"><div class="ct">'+esc(co.a)+'<br>ت: '+esc(co.p)+'</div><div class="pb">&nbsp;</div></div>';
  const np=()=>{const d=document.createElement('div');d.className='sheet';d.innerHTML=head+'<div class="bd"></div>'+foot;pg.appendChild(d);bd=d.querySelector('.bd');bd.style.fontSize=f+'pt';n++};
- const add=(h,force)=>{if(force&&bd.children.length)np();const e=document.createElement('div');e.innerHTML=h;bd.appendChild(e);if(bd.scrollHeight>bd.clientHeight+1&&bd.children.length>1){bd.removeChild(e);np();bd.appendChild(e)}};
+ const add=(h,force)=>{const e=document.createElement('div');e.innerHTML=h;if(force&&bd.children.length)e.style.breakBefore='page';bd.appendChild(e)};
  np();const dd=pd(F.d),dn=dd?new Date(dd.y,dd.m-1,dd.d).toLocaleDateString('ar-EG',{weekday:'long'}):'.........',v=x=>'<b>'+esc(x)+'</b>';
  add(isO?'<div class="pt"><span><b>اليوم :</b> '+v(dn)+'</span><span><b>التاريخ :</b> '+v(fd(dd))+'</span></div><p><b>السادة / </b>'+(F.n?v(F.n):'..................')+'</p><p><b>عنوان العقار :</b> '+(F.a?esc(F.a):'..................')+'</p>':'<div class="pt"><span><b>انه فى يوم :</b> '+v(dn)+'</span><span><b>الموافق :</b> '+v(fd(dd))+'</span></div><p><b>عنوان العقار :</b> '+(F.a?esc(F.a):'..................')+'</p><p>تم الاتفاق بين كلا من :</p><div class="pt"><span>1- <b>'+esc(cop)+' .</b></span><b>طرف أول</b></div><div class="pt"><span>2- <b>السيد/</b> '+(F.n?esc(F.n):'..................')+'</span><b>طرف ثاني</b></div>');
  (isO?TP.o:TP.b).forEach(b=>add((b.t?'<h3><span>'+esc(b.t)+'</span></h3>':'')+'<p>'+fillT(b.x||'')+'</p>',b.pb));
@@ -104,9 +104,8 @@ function labels(){const o=F.doc==='o';$('lf').textContent=o?'بيانات الع
 function render(){rd();L('ctdraft',F);labels();const {mo,tot}=val(),dd=pd(F.d),st=pd(F.s)||dd,en=st?{y:st.y+1,m:st.m,d:st.d}:null;
  $('tt').textContent=mo?(F.ty==='y'?'الإجمالي للسنة: '+num(tot)+' جنيه ('+words(tot)+')':'المبلغ: '+words(tot)+' جنيهًا'):'';
  V={'{المبلغ}':tot?num(tot):'.....','{بالحروف}':tot?words(tot):'..........','{شهريا}':F.ty==='y'?'سنويا':'شهريا','{البداية}':fd(st),'{النهاية}':fd(en),'{عدد}':F.c||'...','{العميل}':F.n||'..','{العنوان}':F.a||'..'};
- let f=+TP.fs||0;if(f){lastF=f;build(f)}else{let ok=false;for(f=F.doc==='o'?13.5:11.5;f>=9;f-=.25){if(build(f)===1&&![...document.querySelectorAll('.bd')].some(x=>x.scrollHeight>x.clientHeight+3)){ok=true;break}}if(!ok)f=11,build(f);lastF=f}
- $('fsl').textContent='الحجم الحالي: '+(+TP.fs?TP.fs+' نقطة':'تلقائي ('+lastF+')');scale()}
-function scale(){const w=document.querySelector('.wrap').clientWidth-2,k=Math.min(1,w/793.7),n=$('pgs').children.length;$('pgs').style.transform='scale('+k+')';$('pvbox').style.height=(n*(1077.1+12)*k)+'px';$('pvbox').style.width=(793.7*k)+'px'}
+ const LIM=250*3.7795,top=F.doc==='o'?13:11.5;let f=top,ok=false;for(;f>=10;f-=.25){build(f);if($('pgs').firstChild.offsetHeight<=LIM){ok=true;break}}if(!ok){f=10;build(f)}lastF=f;scale()}
+function scale(){const w=document.querySelector('.wrap').clientWidth-2,k=Math.min(1,w/793.7);$('pgs').style.transform='scale('+k+')';$('pvbox').style.height=($('pgs').offsetHeight*k+12)+'px';$('pvbox').style.width=(793.7*k)+'px'}
 addEventListener('resize',scale);['fn','fa','fc','fm','fd','fs','fno'].forEach(i=>$(i).oninput=render);document.querySelectorAll('input[name=ty]').forEach(r=>r.onchange=render);document.querySelectorAll('input[name=dc]').forEach(r=>r.onchange=()=>{rd();F.no='';nextFill();render()});document.querySelectorAll('input[name=et]').forEach(r=>r.onchange=()=>{ED=r.value;edR()});
 function edR(){$('ed').innerHTML=TP[ED].map((b,i)=>'<div class="ec"><input data-i="'+i+'" data-k="t" value="'+esc(b.t)+'" placeholder="عنوان البند"><textarea data-i="'+i+'" data-k="x">'+esc(b.x)+'</textarea><label class="ck"><input type="checkbox" data-i="'+i+'" data-k="pb"'+(b.pb?' checked':'')+'> ابدأ من صفحة جديدة</label><div class="mb"><button class="o" data-m="up" data-i="'+i+'">↑</button><button class="o" data-m="dn" data-i="'+i+'">↓</button><button class="r" data-m="del" data-i="'+i+'">🗑 حذف</button></div></div>').join('');
  $('cn').value=TP.co.n;$('ce').value=TP.co.e;$('ca').value=TP.co.a;$('cp').value=TP.co.p;$('ch').value=TP.co.h}
@@ -115,7 +114,7 @@ $('ed').addEventListener('click',e=>{const m=e.target.dataset.m,i=+e.target.data
 [['cn','n'],['ce','e'],['ca','a'],['cp','p'],['ch','h']].forEach(([id,k])=>$(id).oninput=()=>{TP.co[k]=$(id).value;dirty();render()});
 $('addb').onclick=()=>{const c=TP[ED].filter(b=>b.k==='c').length;TP[ED].push(ED==='b'?{k:'c',t:'البند '+(ORD[c]||(c+1)),x:''}:{k:'p',t:'',x:''});dirty();edR();render()};
 $('ren').onclick=()=>{if(ED!=='b')return toast('الترقيم لصيغة العقد فقط');let c=0;TP[ED].forEach(b=>{if(b.k==='c'){b.t='البند '+(ORD[c]||(c+1));c++}});dirty();edR();render();toast('اتعدّل الترقيم')};
-const fsz=d=>{TP.fs=Math.max(7,Math.min(16,(+TP.fs||lastF)+d));dirty();render()};$('fm1').onclick=()=>fsz(-.5);$('fp1').onclick=()=>fsz(.5);$('fau').onclick=()=>{TP.fs='auto';dirty();render()};
+
 $('rst').onclick=()=>{if(!confirm('استرجاع الصيغة الأصلية؟ هتتمسح تعديلاتك اللي ما اتنشرتش.'))return;TP=clone(DEF);dirty();edR();render()};
 const b64=s=>btoa(unescape(encodeURIComponent(s)));
 try{$('gh').value=localStorage.getItem('ctrepo')||(location.hostname.endsWith('github.io')?location.hostname.split('.')[0]+'/'+(location.pathname.split('/')[1]||''):'');$('tk').value=localStorage.getItem('ghtok')||''}catch(e){}
@@ -129,6 +128,7 @@ $('pr').onclick=()=>{rd();const {mo}=val();if(!F.n.trim()||!F.a.trim()||!mo)retu
  const c=cnt(),k=ck(),n=+F.no||0;if(n>(c[k]||0)){c[k]=n;L('ctcnt',c)}
  const old=document.title;document.title=(F.doc==='o'?'عرض صيانة ':'عقد صيانة ')+F.no+' - '+F.n.trim();render();setTimeout(async()=>{try{await document.fonts.ready}catch(e){}render();window.print();document.title=old;F.no=String(nextNo());$('fno').value=F.no;render()},150)};
 wr();gate();
+try{let fr=0;document.fonts.addEventListener('loadingdone',()=>{if(fr++<4)render()});document.fonts.ready.then(()=>render())}catch(e){}
 fetch(location.origin+location.pathname.replace(/[^/]*$/,'')+'contract.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(d&&d.b&&!(ADM&&L('ctdirty'))){TP=d;if(!TP.o)TP.o=clone(DEF.o);L('cttpl',d);edR();render()}}).catch(()=>{});
 fetch(location.origin+'/hanyhassan/prices.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(d&&d.items){R=d;L('estremote',d);gate()}}).catch(()=>{});
 </script></body></html>
