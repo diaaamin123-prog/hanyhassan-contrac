@@ -45,7 +45,8 @@ input[readonly]{background:#eceeed;color:var(--mu)}
 <div class="row"><div><small class="l" id="ld">تاريخ العقد</small><input id="fd" type="date"></div><div><small class="l" id="ls">بداية سريان العقد</small><input id="fs" type="date"></div></div>
 <small class="l" id="lno">رقم العقد (تلقائي)</small><input id="fno" inputmode="numeric"></div>
 <div id="pvwrap"><div id="pvbox"><div id="pgs"></div></div></div>
-<button id="pr" style="margin:12px 0 30px;font-size:17px">حفظ PDF / طباعة</button></div><div class="toast" id="toast"></div>
+<div id="fz" style="display:flex;gap:8px;margin-top:12px"><button class="o" id="fm1" style="flex:1;width:auto">A−</button><button class="o" id="fp1" style="flex:1;width:auto">A+</button><button class="o" id="fau" style="flex:1;width:auto">تلقائي</button></div><input type="range" id="fr" min="6" max="30" step="0.5" style="width:100%;margin:10px 0 0;padding:0;border:0;background:none"><small class="l" id="fsl" style="display:block;text-align:center;margin:2px 0 0"></small>
+<button id="pr" style="margin:12px 0 10px;font-size:17px">حفظ PDF / طباعة</button><button id="nw" class="o" style="margin:0 0 30px;font-size:16px">＋ بدء عرض جديد</button></div><div class="toast" id="toast"></div>
 <script>
 const PIN_H=1743925552515080,$=i=>document.getElementById(i);
 const L=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');localStorage.setItem(k,JSON.stringify(v))}catch(e){}return null};
@@ -82,7 +83,7 @@ const DEF={fs:'auto',co:{n:'م. هاني حسن للمصاعد',e:'Hany Hassan E
 {k:'p',t:'مدة الصيانة',x:'مدة الصيانة المقترحة سنة واحدة تبدأ من {البداية} .'}]};
 const clone=o=>JSON.parse(JSON.stringify(o));
 let TP=L('cttpl')||clone(DEF),lastF=11.5,ED='b';if(!TP.o)TP.o=clone(DEF.o);
-const F=Object.assign({doc:'c',ty:'m',n:'',a:'',c:'',m:'',d:today(),s:'',no:''},L('ctdraft')||{});
+const F=Object.assign({fs:'auto',doc:'c',ty:'m',n:'',a:'',c:'',m:'',d:today(),s:'',no:''},L('ctdraft')||{});
 const dirty=()=>{L('cttpl',TP);L('ctdirty',1)};
 function nextFill(){if(!ADM||!F.no||+F.no<nextNo())F.no=String(nextNo());$('fno').value=F.no}
 function rd(){F.doc=document.querySelector('input[name=dc]:checked').value;F.ty=document.querySelector('input[name=ty]:checked').value;F.n=$('fn').value;F.a=$('fa').value;F.c=$('fc').value;F.m=$('fm').value;F.d=$('fd').value;F.s=$('fs').value;F.no=$('fno').value}
@@ -100,11 +101,11 @@ function build(f){const pg=$('pgs'),co=TP.co,isO=F.doc==='o',ttl=isO?'عرض ص�
  add('<p style="margin-top:calc(2*var(--mm))"><b>رقم إبلاغ الاعطال :</b> '+v(co.h)+'</p>'+(isO?'<p style="text-align:center;margin-top:calc(3*var(--mm))"><b>وتفضلوا بقبول فائق الاحترام والتقدير ،،،</b></p><div class="sg"><span>'+esc(cop)+'</span></div>':'<div class="sg"><span>( الطرف الأول )<br>'+esc(cop)+'</span><span>( الطرف الثاني )<br>'+esc(F.n||'')+'</span></div>'));
  pg.querySelectorAll('.sheet').forEach((s,i)=>{s.querySelector('.no').textContent='رقم '+(F.no||'..');s.querySelector('.pb').textContent='أُعدّ بواسطة: '+(CU||'—')+' | '+stamp()+(isO?' | عرض رقم ':' | عقد رقم ')+(F.no||'..')+(n>1?' | صفحة '+(i+1)+' من '+n:'')});
  return n}
-function labels(){const o=F.doc==='o';$('lf').textContent=o?'بيانات العرض':'بيانات العقد';$('lc2').textContent=o?'اسم العميل':'اسم الطرف الثاني (العميل)';$('ld').textContent=o?'تاريخ العرض':'تاريخ العقد';$('ls').textContent=o?'بداية الصيانة المقترحة':'بداية سريان العقد';$('lno').textContent=o?'رقم العرض (تلقائي)':'رقم العقد (تلقائي)'}
+function labels(){const o=F.doc==='o';$('lf').textContent=o?'بيانات العرض':'بيانات العقد';$('lc2').textContent=o?'اسم العميل':'اسم الطرف الثاني (العميل)';$('ld').textContent=o?'تاريخ العرض':'تاريخ العقد';$('ls').textContent=o?'بداية الصيانة المقترحة':'بداية سريان العقد';$('lno').textContent=o?'رقم العرض (تلقائي)':'رقم العقد (تلقائي)';$('nw').textContent=o?'＋ بدء عرض جديد':'＋ بدء عقد جديد'}
 function render(){rd();L('ctdraft',F);labels();const {mo,tot}=val(),dd=pd(F.d),st=pd(F.s)||dd,en=st?{y:st.y+1,m:st.m,d:st.d}:null;
  $('tt').textContent=mo?(F.ty==='y'?'الإجمالي للسنة: '+num(tot)+' جنيه ('+words(tot)+')':'المبلغ: '+words(tot)+' جنيهًا'):'';
  V={'{المبلغ}':tot?num(tot):'.....','{بالحروف}':tot?words(tot):'..........','{شهريا}':F.ty==='y'?'سنويا':'شهريا','{البداية}':fd(st),'{النهاية}':fd(en),'{عدد}':F.c||'...','{العميل}':F.n||'..','{العنوان}':F.a||'..'};
- const LIM=240/210,top=F.doc==='o'?13:11.5;let f=top,ok=false;for(;f>=10;f-=.25){build(f);const sh=$('pgs').firstChild;if(sh.offsetHeight/sh.offsetWidth<=LIM){ok=true;break}}if(!ok){f=10;build(f)}lastF=f;scale()}
+ const manual=+F.fs>0;let f;if(manual){f=+F.fs;build(f)}else{const LIM=240/210;f=F.doc==='o'?13:11.5;let ok=false;for(;f>=10;f-=.25){build(f);const sh=$('pgs').firstChild;if(sh.offsetHeight/sh.offsetWidth<=LIM){ok=true;break}}if(!ok){f=10;build(f)}}lastF=f;const s2=$('pgs').firstChild,rt=s2.offsetHeight/s2.offsetWidth;$('fsl').textContent=(manual?'الخط يدوي: ':'الخط تلقائي: ')+f+' نقطة — '+(rt<=1.28?'داخل صفحة واحدة ✓':'هيكمل على صفحة تانية');$('fr').value=f;scale()}
 function scale(){const w=document.querySelector('.wrap').clientWidth-2,k=Math.min(1,w/793.7);$('pgs').style.transform='scale('+k+')';$('pvbox').style.height=($('pgs').offsetHeight*k+12)+'px';$('pvbox').style.width=(793.7*k)+'px'}
 addEventListener('resize',scale);['fn','fa','fc','fm','fd','fs','fno'].forEach(i=>$(i).oninput=render);document.querySelectorAll('input[name=ty]').forEach(r=>r.onchange=render);document.querySelectorAll('input[name=dc]').forEach(r=>r.onchange=()=>{rd();F.no='';nextFill();render()});document.querySelectorAll('input[name=et]').forEach(r=>r.onchange=()=>{ED=r.value;edR()});
 function edR(){$('ed').innerHTML=TP[ED].map((b,i)=>'<div class="ec"><input data-i="'+i+'" data-k="t" value="'+esc(b.t)+'" placeholder="عنوان البند"><textarea data-i="'+i+'" data-k="x">'+esc(b.x)+'</textarea><label class="ck"><input type="checkbox" data-i="'+i+'" data-k="pb"'+(b.pb?' checked':'')+'> ابدأ من صفحة جديدة</label><div class="mb"><button class="o" data-m="up" data-i="'+i+'">↑</button><button class="o" data-m="dn" data-i="'+i+'">↓</button><button class="r" data-m="del" data-i="'+i+'">🗑 حذف</button></div></div>').join('');
@@ -123,6 +124,8 @@ $('pub').onclick=async()=>{const repo=$('gh').value.trim(),tok=$('tk').value.tri
  try{const g=await fetch(u,{headers:hd});if(!g.ok&&g.status!==404)throw new Error('read '+g.status);const sh=g.ok?(await g.json()).sha:undefined;
   const r=await fetch(u,{method:'PUT',headers:Object.assign({'Content-Type':'application/json'},hd),body:JSON.stringify({message:'update contract',content:b64(JSON.stringify(TP)),sha:sh})});if(!r.ok)throw new Error('write '+r.status);
   localStorage.removeItem('ctdirty');L('cttpl',TP);toast('تم النشر، يظهر للكل خلال دقيقة أو اتنين')}catch(e){alert('فشل النشر: '+e.message+'\nتأكد من اسم المشروع والـ token وصلاحيته Contents: Read and write')}};
+const setFs=v=>{F.fs=v;render()};$('fm1').onclick=()=>setFs(Math.max(6,(+F.fs||lastF)-.5));$('fp1').onclick=()=>setFs(Math.min(30,(+F.fs||lastF)+.5));$('fau').onclick=()=>setFs('auto');$('fr').oninput=()=>setFs(+$('fr').value);
+$('nw').onclick=()=>{if(!confirm('بدء '+(F.doc==='o'?'عرض':'عقد')+' جديد؟ هيتم مسح بيانات العميل الحالية.'))return;Object.assign(F,{n:'',a:'',c:'',m:'',s:'',d:today(),fs:'auto',no:''});wr();nextFill();render();window.scrollTo({top:0,behavior:'smooth'});setTimeout(()=>$('fn').focus(),300);toast('تم بدء مستند جديد')};
 $('pr').onclick=()=>{rd();const {mo}=val();if(!F.n.trim()||!F.a.trim()||!mo)return toast('اكتب الاسم والعنوان والمبلغ');
  if(!ADM){F.no=String(nextNo());$('fno').value=F.no}
  const c=cnt(),k=ck(),n=+F.no||0;if(n>(c[k]||0)){c[k]=n;L('ctcnt',c)}
